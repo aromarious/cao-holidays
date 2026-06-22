@@ -27,7 +27,7 @@ jobs:
     outputs:
       python: ${{ steps.filter.outputs.python }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dorny/paths-filter@v3
         id: filter
         with:
@@ -54,7 +54,7 @@ jobs:
         if: needs.changes.outputs.python != 'true'
         run: echo "No Python-related changes; all subsequent steps will be skipped."
 
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         if: needs.changes.outputs.python == 'true'
 
       - name: Setup uv
